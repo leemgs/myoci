@@ -136,6 +136,8 @@ write_state() { printf 'BACKOFF_LEVEL=%s\nBACKOFF_UNTIL=%s\n' "$1" "$2" > "$STAT
 reset_backoff() {
   if [ "${BACKOFF_LEVEL:-0}" -ne 0 ] || [ "${BACKOFF_UNTIL:-0}" -ne 0 ]; then
     write_state 0 0
+    BACKOFF_LEVEL=0
+    BACKOFF_UNTIL=0
     log "백오프 초기화(정상 주기 복귀)."
   fi
 }
@@ -148,6 +150,9 @@ enter_backoff() {
   [ "$mins" -gt "$BACKOFF_MAX_MIN" ] && mins=$BACKOFF_MAX_MIN
   local until=$(( $(date +%s) + mins * 60 ))
   write_state "$level" "$until"
+  # publish_launch_status 가 새 level/재시도 시각을 웹 JSON에 쓰도록 전역 값도 갱신
+  BACKOFF_LEVEL=$level
+  BACKOFF_UNTIL=$until
   log "⏳ 429 백오프: ${mins}분 대기 (level=$level, $(date -d "@$until" '+%H:%M:%S' 2>/dev/null || echo "$until") 까지 건너뜀)."
 }
 

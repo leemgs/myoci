@@ -60,7 +60,7 @@ if ! "$OCI_CLI_BIN" compute instance list \
   exit 1
 fi
 
-RAW_FILE="$raw_file" OUTPUT_FILE="$output_file" OCI_REGION="$OCI_REGION" \
+if ! RAW_FILE="$raw_file" OUTPUT_FILE="$output_file" OCI_REGION="$OCI_REGION" \
 python3 <<'PY'
 import json
 import os
@@ -99,6 +99,10 @@ with open(os.environ["OUTPUT_FILE"], "w", encoding="utf-8") as target:
     json.dump(payload, target, ensure_ascii=False, indent=2)
     target.write("\n")
 PY
+then
+  echo "오류: OCI 인스턴스 조회 결과를 JSON으로 변환하지 못했습니다." >&2
+  exit 1
+fi
 
 chmod 0644 "$output_file"
 mv -f "$output_file" "$OCI_INSTANCE_INFO_FILE"
