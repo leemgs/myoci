@@ -13,7 +13,10 @@ Oracle Cloud Infrastructure(OCI)의 Always Free **ARM(VM.Standard.A1.Flex,
 
 - `script/add-arm-instance.sh` — OCI ARM 인스턴스 생성 스크립트 (cron용, 1주기 실행 후 종료)
 - `script/update-instance-info.sh` — OCI CLI 조회 결과를 웹 표시용 JSON으로 갱신
-- `docs/` — 프로젝트 소개용 정적 웹 페이지 (`main.gif` 애니메이션 히어로 이미지)
+- `docs/` — 정적 웹 페이지: `index.html`(메뉴 전환 SPA), `home.html`, `oci_status.html`,
+  `about_oci.html`(각 화면 직접 접속용), `main.gif`/`main.png` 히어로 이미지
+- `forward.html` — 배포 위치에 따라 `docs/index.html` 후보 경로 중 실제로 있는 곳으로 이동
+- `tests/test_scripts.py` — 가짜 `oci`/`mail` 명령으로 두 스크립트를 검증하는 회귀 테스트
 
 실행 중 스크립트가 같은 폴더에 자동 생성/관리하는 파일:
 
@@ -151,7 +154,7 @@ OCI_CLI_CONFIG_FILE="/home/ubuntu/.oci/config"
 OCI_CLI_PROFILE="DEFAULT"
 OCI_CLI_BIN="/home/ubuntu/bin/oci"
 OCI_REGION="ap-tokyo-1"
-OCI_COMPARTMENT_ID="ocid1.tenancy.oc1..aaaaaaaaai73qezllecwan2mibvjymv2g5u63xmumwbh5ghoya2vwiicckea"
+OCI_COMPARTMENT_ID="<compartment OCID>"
 OCI_INSTANCE_INFO_FILE="/var/www/html/myoci/docs/instance-info.json"
 EOF
 ```
@@ -221,6 +224,17 @@ OCI 인증 오류가 나오면 `/home/ubuntu/.oci/config`와 그 파일의 `key_
 개인 키를 `ubuntu` 사용자가 읽을 수 있는지 확인합니다. JSON 파일을 생성한 뒤
 웹 URL이 404라면 웹 서버의 `/myoci/` 경로가 실제
 `/var/www/html/myoci/`를 가리키는지도 확인합니다.
+
+## 테스트
+
+`tests/test_scripts.py`는 스크립트를 임시 디렉터리에 복사하고 PATH(또는
+`/etc/environment` 경로)를 가짜 `oci`/`mail` 명령으로 바꿔 실행하므로, 실제 OCI
+요청이나 이메일 전송 없이 백오프 상태 기록과 JSON 생성을 확인합니다.
+
+```bash
+python3 -m pytest -q tests      # 또는: python3 -m unittest discover -s tests
+bash -n script/add-arm-instance.sh && bash -n script/update-instance-info.sh
+```
 
 ## 확보 가능성 통계
 
