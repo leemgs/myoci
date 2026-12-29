@@ -234,7 +234,10 @@ OCI 인증 오류가 나오면 `/home/ubuntu/.oci/config`와 그 파일의 `key_
 ```bash
 python3 -m pytest -q tests      # 또는: python3 -m unittest discover -s tests
 bash -n script/add-arm-instance.sh && bash -n script/update-instance-info.sh
+node --test tests/dashboard.test.js
 ```
+
+대시보드 테스트는 모의 JSON 응답의 형식 검증과 갱신 오류 시 이전 데이터 제거를 확인합니다. 실제 OCI 요청을 하지 않습니다.
 
 ## 확보 가능성 통계
 

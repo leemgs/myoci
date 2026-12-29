@@ -1267,10 +1267,14 @@
     }
 
     function renderInstances(payload) {
-      if (!payload || typeof payload !== "object") throw new Error("잘못된 인스턴스 정보 형식입니다.");
-      instancePayload = payload;
+      if (!payload || typeof payload !== "object" || Array.isArray(payload) ||
+          !Array.isArray(payload.instances) ||
+          payload.instances.some((instance) => !instance || typeof instance !== "object" || Array.isArray(instance))) {
+        throw new Error("잘못된 인스턴스 정보 형식입니다.");
+      }
       instanceMeta.textContent = `리전: ${payload.region || "-"} · 최종 갱신: ${formatDate(payload.updatedAt)}`;
       renderInstanceCards(payload);
+      instancePayload = payload;
     }
 
     function renderError(message, detail) {
@@ -1353,6 +1357,7 @@
         instancesLoaded = true;
       } catch (error) {
         instancesLoaded = false;
+        instancePayload = null;
         instanceMeta.textContent = "OCI 정보 파일을 확인할 수 없습니다.";
         summaryTotal.textContent = "-";
         summaryRunning.textContent = "-";
