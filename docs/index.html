@@ -849,6 +849,17 @@
 #instance-view .summary-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
 #instance-view .summary-chip{padding:10px 12px;border-radius:9px;min-width:0;justify-content:space-between}
 #instance-view .summary-chip b{font-size:1.3rem;font-variant-numeric:tabular-nums}
+#oci-storage-figure{margin:1rem 0 0;padding:12px;border:1px solid #94a3b8;border-radius:10px;background:#f8fafc;color:#172b4d}
+#oci-storage-figure figcaption{font-weight:750;margin:0 0 8px}
+.oci-storage-row{display:grid;grid-template-columns:minmax(0,10rem) minmax(0,1fr) 4.5rem;align-items:center;gap:8px;margin:9px 0;font-size:.88rem}
+.oci-storage-row strong{text-align:right;font-variant-numeric:tabular-nums}
+.oci-storage-row svg{display:block;width:100%;height:14px;overflow:hidden;border-radius:7px}
+.oci-storage-track{fill:#4b5563}
+.oci-storage-fill{fill:#a8df83}
+#oci-storage-figure p{font-size:.78rem;line-height:1.5;margin:.8rem 0 0}
+[data-theme="dark"] #oci-storage-figure{background:#1e293b;color:#e2e8f0;border-color:#64748b}
+@media(max-width:480px){.oci-storage-row{grid-template-columns:minmax(0,6.4rem) minmax(0,1fr) 3.7rem;gap:5px;font-size:.78rem}}
+
 </style>
 </head>
 
@@ -1058,6 +1069,12 @@
               </tbody>
             </table>
           </div>
+          <figure id="oci-storage-figure" aria-labelledby="oci-storage-caption">
+            <figcaption id="oci-storage-caption">저장소 유형별 예시 한도 비교 (GB)</figcaption>
+            <div class="oci-storage-row"><span>Block Volume</span><svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><rect class="oci-storage-track" width="200" height="14"/><rect class="oci-storage-fill" width="200" height="14"/></svg><strong>200 GB</strong></div>
+            <div class="oci-storage-row"><span>Object Storage</span><svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><rect class="oci-storage-track" width="200" height="14"/><rect class="oci-storage-fill" width="20" height="14"/></svg><strong>20 GB</strong></div>
+            <p>근거: 바로 위 표의 설명용 제공량(기준축 200 GB). 서로 다른 서비스의 용량을 비교한 것이며 합산 가능한 공간이나 실제 사용량이 아닙니다. 정책 변경 가능성이 있으므로 <a href="https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm">Oracle 공식 문서</a>와 현재 Console 한도를 확인하세요. 이 차트는 계정 현황을 읽거나 변경하지 않습니다.</p>
+          </figure>
         </article>
 
         <article class="about-card">
