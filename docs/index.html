@@ -821,7 +821,36 @@
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
   </style>
-<style>.doc-viz{box-sizing:border-box;max-width:100%;margin:1.4rem auto;padding:1.15rem;border:1px solid #64748b;border-radius:16px;background:#f8fafc;color:#172b4d;overflow-wrap:anywhere;text-align:left}.doc-viz h2{margin:0 0 .8rem!important;font-size:clamp(1.05rem,2.6vw,1.45rem)!important;color:inherit!important;line-height:1.45}.doc-viz ol{list-style:none!important;padding:0!important;margin:0!important;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:12px}.doc-viz li{position:relative;min-width:0;box-sizing:border-box;border:1px solid #94a3b8;border-top:4px solid #0f766e;padding:12px;border-radius:10px;background:#fff;color:#172b4d;list-style:none!important;margin:0!important}.doc-viz strong{display:block;font-size:.94rem;color:#115e59!important}.doc-viz .doc-viz-step{display:inline-block;border-radius:99px;background:#0f766e;color:white;font-weight:700;font-size:.77rem;padding:.15rem .5rem;margin-bottom:.4rem}.doc-viz p{font-size:.88rem;margin:.35rem 0 0!important;line-height:1.5;color:inherit!important}.doc-viz figcaption{font-size:.78rem;margin-top:.9rem;color:inherit;line-height:1.5}.doc-viz a{color:#075985!important;text-decoration:underline}.doc-viz a:focus-visible{outline:3px solid #0f766e;outline-offset:3px}@media(max-width:550px){.doc-viz{padding:.85rem}.doc-viz ol{grid-template-columns:repeat(2,minmax(0,1fr))}.doc-viz li{padding:9px}}@media(max-width:350px){.doc-viz ol{grid-template-columns:1fr}}@media(prefers-color-scheme:dark){.doc-viz{background:#172033;color:#f1f5f9}.doc-viz li{background:#273449;color:#f1f5f9}.doc-viz strong,.doc-viz a{color:#99f6e4!important}}</style></head>
+<style>
+/* Editorial reading guide: content-specific visual hierarchy and mobile layout. */
+.viz2{margin:1rem auto;padding:clamp(1rem,3vw,1.6rem);border:1px solid #cbd5e1;border-radius:16px;background:#f8fafc;color:#172b4d;overflow-wrap:anywhere;text-align:left}
+.viz2 h2,.viz2 h3{margin:0 0 .6rem!important;color:inherit!important;line-height:1.4}
+.viz2 p{margin:.3rem 0 .6rem!important;line-height:1.6;font-size:.92rem;color:inherit!important}
+.viz2 .viz2-kicker{font-size:.73rem;letter-spacing:.055em;font-weight:800;text-transform:uppercase;color:#0f766e!important;margin-bottom:.5rem!important}
+.viz2-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin:.9rem 0}
+.viz2-cell{box-sizing:border-box;border:1px solid #cbd5e1;border-top:4px solid #0f766e;border-radius:11px;background:#fff;color:#172b4d;padding:14px;min-width:0}
+.viz2-cell strong{display:block;color:#115e59!important;font-size:1rem!important}
+.viz2-cell .viz2-label{padding:.2rem .45rem;margin:0 0 .5rem;border-radius:5px;display:inline-block;font-size:.75rem;line-height:1.4;font-weight:700;background:#ccfbf1;color:#115e59}
+.viz2-cell.warning{border-top-color:#9a3412}
+.viz2-cell.warning .viz2-label{background:#ffedd5;color:#9a3412}
+.viz2 a{color:#075985!important;text-decoration:underline;text-underline-offset:3px;font-weight:650}
+.viz2 a:focus-visible,.viz2 summary:focus-visible{outline:3px solid #0f766e;outline-offset:3px}
+.viz2 .viz2-source{font-size:.79rem!important;margin:.6rem 0 0!important;color:inherit!important}
+.viz2 summary{cursor:pointer;font-weight:750;font-size:1rem;padding:.25rem 0;line-height:1.4}
+.viz2 .viz2-separator{border:0;border-top:1px solid #cbd5e1;margin:1rem 0}
+@media(prefers-color-scheme:dark){html:not([data-theme="light"]):not([data-theme="dark"]) .viz2{background:#f8fafc;color:#172b4d}}
+@media(max-width:540px){.viz2{padding:13px}.viz2-grid{gap:8px}}
+
+[data-theme="dark"] .viz2{background:#132137;color:#e2e8f0;border-color:#475569}
+[data-theme="dark"] .viz2-cell{background:#1e293b;color:#e2e8f0;border-color:#64748b;border-top-color:#5eead4}
+[data-theme="dark"] .viz2-cell strong,[data-theme="dark"] .viz2 .viz2-kicker{color:#5eead4!important}
+[data-theme="dark"] .viz2 a{color:#7dd3fc!important}
+[data-theme="dark"] .viz2-cell.warning{border-top-color:#fdba74}
+#instance-view .summary-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+#instance-view .summary-chip{padding:10px 12px;border-radius:9px;min-width:0;justify-content:space-between}
+#instance-view .summary-chip b{font-size:1.3rem;font-variant-numeric:tabular-nums}
+</style>
+</head>
 
 <body>
 
@@ -857,7 +886,18 @@
         </a>
       </div>
 
-<!-- Editorial visual summary: existing page, no added data. --><figure class="doc-viz" aria-label="개인 실험 환경의 구성 / Lab architecture"><h2>개인 실험 환경의 구성 / Lab architecture</h2><ol><li><span class="doc-viz-step">01</span><strong>OCI</strong><p>컴퓨트 자원 확인</p></li><li><span class="doc-viz-step">02</span><strong>인스턴스</strong><p>상태·Shape·자원 조회</p></li><li><span class="doc-viz-step">03</span><strong>연결</strong><p>공식 SSH·네트워크 안내 확인</p></li><li><span class="doc-viz-step">04</span><strong>실험</strong><p>개인 학습·논문 실험</p></li></ol><figcaption>자료: 이 페이지의 기존 안내를 시각화한 요약입니다. <a href="https://github.com/leemgs/myoci/blob/7e180c20c8877b4839828a8f54750afae0b726fd/docs/index.html">기준 페이지 원문</a> · 최신 요건과 실제 데이터는 본문의 원문 및 공식 링크를 확인하세요.</figcaption></figure>
+<!-- Editorial visual summary: paths through the lab dashboard. -->
+<section class="doc-viz viz2" aria-labelledby="lab-guide-heading">
+  <p class="viz2-kicker">Personal cloud lab · 읽기 지도</p>
+  <h2 id="lab-guide-heading">목적에 맞는 메뉴를 선택하세요</h2>
+  <p>리소스 상태 확인, 무료 자원 정책 확인, 자동 생성 시도 로그는 서로 다른 질문에 답합니다.</p>
+<div class="viz2-grid">
+<article class="viz2-cell"><span class="viz2-label">상태 · Status</span><strong>실제 자원 조회</strong><p><a href="oci_status.html" data-view-target="instances">Instance Status</a>에서 갱신 시각, 인스턴스 상태와 ARM 생성 시도 결과를 나누어 확인합니다.</p></article>
+<article class="viz2-cell"><span class="viz2-label">정책 · Policy</span><strong>무료 자원과 조건</strong><p><a href="about_oci.html" data-view-target="about">About OCI</a>에서 Compute·저장소·네트워크 제공량 및 무료 티어 조건을 확인합니다.</p></article>
+<article class="viz2-cell"><span class="viz2-label">원문 · Source</span><strong>실험 구성과 자동화</strong><p><a href="https://github.com/leemgs/myoci">저장소</a>에서 자동 ARM 생성 스크립트와 프로젝트 설명을 확인합니다. 현황은 대시보드 표시 기준입니다.</p></article>
+</div>
+  <p class="viz2-source">정책 출처: <a href="https://www.oracle.com/cloud/free/">Oracle Cloud Free Tier</a> · <a href="https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm">Always Free Resources</a>. 할당량과 실제 자원 확보는 별개입니다.</p>
+</section>
       <div class="home-facts">
         <article class="fact-card">
           <div class="fact-icon">🖥️</div>
@@ -900,6 +940,17 @@
             <button class="button primary" id="refresh-instances" type="button">🔄 새로고침</button>
           </div>
         </div>
+
+        <section class="viz2" aria-labelledby="status-guide-heading">
+  <p class="viz2-kicker">현황 해석 · Evidence guide</p>
+  <h2 id="status-guide-heading">두 가지 현황을 구분해서 읽기</h2>
+<div class="viz2-grid">
+<article class="viz2-cell"><span class="viz2-label">자원 목록</span><strong>인스턴스 현황</strong><p>전체 · 실행 중 · 중지 및 기타를 실제 수집 목록으로 구분합니다. 상단의 최종 갱신 시각도 함께 보세요.</p></article>
+<article class="viz2-cell"><span class="viz2-label">생성 시도</span><strong>ARM 자동화 기록</strong><p>별도 생성 시도 결과: 마지막 갱신, Fault Domain, 백오프 및 다음 재시도. 인스턴스 개수와 동일한 지표가 아닙니다.</p></article>
+<article class="viz2-cell warning"><span class="viz2-label">주의 · Freshness</span><strong>미확인·오류</strong><p>로딩·오류·미확인 상태는 정상 실행이나 새로운 생성 성공을 의미하지 않습니다. Console과 갱신 시각을 대조하세요.</p></article>
+</div>
+  <p class="viz2-source">출처: 이 페이지의 기존 인스턴스 목록 및 ARM 생성 시도 패널. 새로운 상태를 추정하지 않습니다.</p>
+</section>
 
         <nav class="instance-links" aria-label="인스턴스 바로가기">
           <div class="instance-link-row">
@@ -979,6 +1030,18 @@
         무료 한도와 제공 지역은 변경될 수 있으며 용량 확보가 보장되지는 않습니다.
         실제 생성 전 OCI Console의 <strong>Always Free-eligible</strong> 표시와 현재 서비스 한도를 확인하세요.
       </p>
+
+      <section class="viz2" aria-labelledby="resource-guide-heading">
+  <p class="viz2-kicker">Resource map · 읽기 지도</p>
+  <h2 id="resource-guide-heading">무료 티어를 구성하는 세 자원군</h2>
+  <p>서로 다른 단위의 한도를 합산하지 않고, 목적에 따라 비교합니다. 아래 표는 세부 한도와 활용 예를 제공합니다.</p>
+<div class="viz2-grid">
+<article class="viz2-cell"><span class="viz2-label">Compute</span><strong>AMD · Arm</strong><p>서버 유형과 CPU·메모리 조합, 사용할 소프트웨어의 아키텍처 호환성을 확인합니다.</p></article>
+<article class="viz2-cell"><span class="viz2-label">Storage</span><strong>Block · Object</strong><p>부트/블록 볼륨과 파일·아카이브 저장 공간의 한도를 따로 확인합니다.</p></article>
+<article class="viz2-cell"><span class="viz2-label">Network</span><strong>IP · 전송량</strong><p>네트워크 연결 방식, 필요한 접근 제어, 월 전송량 정책을 확인합니다.</p></article>
+</div>
+  <p class="viz2-source">정책 근거: <a href="https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm">Oracle Always Free 공식 문서</a>. 자원 생성 전 최신 Console 표시와 가격 정책을 확인하세요.</p>
+</section>
 
       <div class="about-grid">
         <article class="about-card wide">
